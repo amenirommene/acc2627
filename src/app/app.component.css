@@ -1,0 +1,6 @@
+.container {
+  width: min(900px, 92%);
+  margin: 30px auto;
+  display: grid;
+  gap: 20px;
+}

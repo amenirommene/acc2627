@@ -1,59 +1,71 @@
-# MyFirstApp
+# Prosit 1 - Découvrir la notion de composant - Angular 21
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.22.
+Projet volontairement simple et fidèle au Prosit.
 
-## Development server
+## Ce que demande le Prosit
+La page d'accueil contient :
+- un header ;
+- un menu de navigation ;
+- un profil utilisateur ;
+- une liste des amis ;
+- une zone de notifications ;
+- un footer.
 
-To start a local development server, run:
+La correction consiste à ne pas mettre toute l'interface dans un seul composant. Chaque partie devient un composant Angular indépendant.
 
-```bash
-ng serve
+## Structure
+
+src/app/
+- app.component.ts
+- app.component.html
+- app.component.css
+- components/
+  - header/
+    - header.component.ts
+    - header.component.html
+    - header.component.css
+  - navbar/
+    - navbar.component.ts
+    - navbar.component.html
+    - navbar.component.css
+  - user-profile/
+    - user-profile.component.ts
+    - user-profile.component.html
+    - user-profile.component.css
+  - friends-list/
+    - friends-list.component.ts
+    - friends-list.component.html
+    - friends-list.component.css
+  - notifications/
+    - notifications.component.ts
+    - notifications.component.html
+    - notifications.component.css
+  - footer/
+    - footer.component.ts
+    - footer.component.html
+    - footer.component.css
+
+## HTML principal
+Le fichier `src/app/app.component.html` assemble tous les composants :
+
+```html
+<app-header></app-header>
+<app-navbar></app-navbar>
+
+<main class="container">
+  <app-user-profile></app-user-profile>
+  <app-friends-list></app-friends-list>
+  <app-notifications></app-notifications>
+</main>
+
+<app-footer></app-footer>
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Lancer le projet
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Puis ouvrir l'adresse indiquée par Angular CLI (normalement http://localhost:4200).
