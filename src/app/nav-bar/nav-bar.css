@@ -1,0 +1,37 @@
+:host {
+  display: block;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1rem 2rem;
+  background: #20231f;
+}
+
+a {
+  color: #f4f1ea;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+  color: #e6a15c;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+@media (max-width: 30rem) {
+  .nav-bar {
+    gap: 1rem;
+    justify-content: space-between;
+    padding-inline: 1rem;
+  }
+
+  a {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,49 @@
+<section class="calendar-card" aria-labelledby="calendar-title">
+  <div class="calendar-header">
+    <div>
+      <p class="eyebrow">Planification</p>
+      <h2 id="calendar-title">Mon calendrier</h2>
+    </div>
+
+    <button class="today-button" type="button" (click)="goToToday()">Aujourd'hui</button>
+  </div>
+
+  <div class="calendar-toolbar">
+    <h3 aria-live="polite">{{ monthLabel() }}</h3>
+    <div class="month-navigation" aria-label="Navigation du calendrier">
+      <button class="icon-button" type="button" aria-label="Mois précédent" (click)="previousMonth()">
+        <span aria-hidden="true">&lsaquo;</span>
+      </button>
+      <button class="icon-button" type="button" aria-label="Mois suivant" (click)="nextMonth()">
+        <span aria-hidden="true">&rsaquo;</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="calendar-grid" role="grid" aria-labelledby="calendar-title">
+    @for (weekday of ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']; track weekday) {
+      <div class="weekday" role="columnheader">{{ weekday }}</div>
+    }
+
+    @for (day of calendarDays(); track day.key) {
+      <button
+        class="day"
+        [class.other-month]="!day.isCurrentMonth"
+        [class.today]="day.isToday"
+        [class.selected]="isSelected(day)"
+        type="button"
+        role="gridcell"
+        [attr.aria-label]="dayLabel(day)"
+        [attr.aria-selected]="isSelected(day)"
+        (click)="selectDate(day)"
+      >
+        <span>{{ day.dayNumber }}</span>
+        @if (day.isToday) {
+          <span class="today-marker" aria-hidden="true"></span>
+        }
+      </button>
+    }
+  </div>
+
+  <p class="calendar-hint">Sélectionnez une date pour planifier votre journée.</p>
+</section>

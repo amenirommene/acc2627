@@ -1,0 +1,30 @@
+.welcome-banner {
+  padding: clamp(2rem, 5vw, 4rem);
+  color: #ffffff;
+  background: linear-gradient(135deg, #5565cf, #8792ed);
+  border-radius: 1.5rem;
+  box-shadow: 0 1.5rem 3rem rgba(82, 97, 201, 0.25);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 38rem;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.05;
+}
+
+.message {
+  max-width: 36rem;
+  margin: 1rem 0 0;
+  color: #eef0ff;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}

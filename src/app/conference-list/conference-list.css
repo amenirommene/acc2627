@@ -1,0 +1,78 @@
+.conference-section {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2rem;
+  color: #172033;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: #6675d9;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+}
+
+.count {
+  color: #8992a7;
+  font-size: 0.85rem;
+}
+
+.conference-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.conference-card {
+  padding: 1.25rem;
+  background: #ffffff;
+  border: 1px solid #e4e9f2;
+  border-radius: 1rem;
+  box-shadow: 0 0.75rem 1.5rem rgba(45, 63, 102, 0.08);
+}
+
+.category {
+  color: #6675d9;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h3 {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.conference-card p {
+  margin-top: 1rem;
+  color: #8992a7;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 480px) {
+  .conference-section {
+    padding: 1.5rem 1rem;
+  }
+}

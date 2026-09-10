@@ -1,0 +1,470 @@
+:host {
+  display: block;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 1rem 2rem;
+  background: #20231f;
+}
+
+.nav-bar a {
+  color: #f4f1ea;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-bar a:hover,
+.nav-bar a:focus-visible {
+  color: #e6a15c;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.acceuil {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: #f8f9fc;
+}
+
+.welcome-banner {
+  padding: clamp(2rem, 5vw, 4rem);
+  color: #ffffff;
+  background: linear-gradient(135deg, #5565cf, #8792ed);
+  border-radius: 1.5rem;
+  box-shadow: 0 1.5rem 3rem rgba(82, 97, 201, 0.25);
+}
+
+.welcome-banner .eyebrow,
+.conference-section .eyebrow,
+.calendar-card .eyebrow,
+.speakers-card .eyebrow {
+  margin: 0 0 0.35rem;
+  color: #6675d9;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.welcome-banner .eyebrow {
+  margin-bottom: 0.75rem;
+  color: inherit;
+  letter-spacing: 0.14em;
+}
+
+.welcome-banner h1 {
+  max-width: 38rem;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.05;
+}
+
+.welcome-banner .message {
+  max-width: 36rem;
+  margin: 1rem 0 0;
+  color: #eef0ff;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.search-panel {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  color: #172033;
+  background: #ffffff;
+  border: 1px solid #e4e9f2;
+  border-radius: 1.25rem;
+  box-shadow: 0 1rem 2rem rgba(45, 63, 102, 0.08);
+}
+
+.search-panel h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.search-panel label {
+  display: block;
+  margin: 0.75rem 0 0.5rem;
+  color: #667085;
+  font-size: 0.85rem;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 1rem;
+  background: #f6f7fb;
+  border: 1px solid #dfe3ee;
+  border-radius: 0.75rem;
+}
+
+.search-field input {
+  width: 100%;
+  padding: 0.8rem 0;
+  color: #172033;
+  font: inherit;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.search-field:focus-within {
+  border-color: #6675d9;
+  box-shadow: 0 0 0 3px rgba(102, 117, 217, 0.15);
+}
+
+.search-field span {
+  color: #6675d9;
+  font-size: 1.4rem;
+}
+
+.search-feedback {
+  margin: 0.65rem 0 0;
+  color: #6675d9;
+  font-size: 0.82rem;
+}
+
+.conference-section {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2rem;
+  color: #172033;
+}
+
+.section-heading,
+.calendar-header,
+.calendar-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.section-heading {
+  align-items: end;
+}
+
+.conference-section h2,
+.calendar-card h2,
+.speakers-card h2,
+.calendar-card h3,
+.speakers-card h3,
+.conference-card p,
+.speakers-card p {
+  margin: 0;
+}
+
+.conference-section h2 {
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+}
+
+.count {
+  color: #8992a7;
+  font-size: 0.85rem;
+}
+
+.conference-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  overflow-x: auto;
+  margin-top: 1.25rem;
+  padding-bottom: 0.5rem;
+}
+
+.conference-card {
+  flex: 0 0 220px;
+  padding: 1.25rem;
+  background: #ffffff;
+  border: 1px solid #e4e9f2;
+  border-radius: 1rem;
+  box-shadow: 0 0.75rem 1.5rem rgba(45, 63, 102, 0.08);
+}
+
+.category {
+  color: #6675d9;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.conference-card h3 {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.conference-card p {
+  margin-top: 1rem;
+  color: #8992a7;
+  font-size: 0.82rem;
+}
+
+.schedule-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 680px) minmax(280px, 420px);
+  align-items: start;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 1160px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.calendar-card,
+.speakers-card {
+  box-sizing: border-box;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  color: #172033;
+  background: #ffffff;
+  border: 1px solid #e4e9f2;
+  border-radius: 1.5rem;
+  box-shadow: 0 1.5rem 3rem rgba(45, 63, 102, 0.12);
+}
+
+.calendar-card {
+  width: min(100%, 680px);
+}
+
+.speakers-card {
+  min-height: 100%;
+}
+
+.calendar-card h2,
+.speakers-card h2 {
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  letter-spacing: -0.03em;
+}
+
+.calendar-card h3 {
+  font-size: 1.05rem;
+  text-transform: capitalize;
+}
+
+.today-button,
+.icon-button,
+.day {
+  font: inherit;
+  cursor: pointer;
+}
+
+.today-button {
+  padding: 0.55rem 0.85rem;
+  color: #5565cf;
+  font-size: 0.84rem;
+  font-weight: 700;
+  background: #f0f2ff;
+  border: 0;
+  border-radius: 0.65rem;
+}
+
+.today-button:hover,
+.today-button:focus-visible {
+  background: #e2e5ff;
+}
+
+.calendar-toolbar {
+  margin: 2rem 0 1rem;
+}
+
+.month-navigation {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.icon-button {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  color: #6675d9;
+  font-size: 1.5rem;
+  line-height: 1;
+  background: #f6f7fb;
+  border: 0;
+  border-radius: 0.55rem;
+}
+
+.icon-button:hover,
+.icon-button:focus-visible {
+  color: #ffffff;
+  background: #6675d9;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.weekday {
+  padding: 0.5rem 0;
+  color: #8992a7;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.day {
+  position: relative;
+  display: grid;
+  min-height: 3.35rem;
+  place-items: center;
+  padding: 0.5rem;
+  color: #30394d;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.85rem;
+}
+
+.day:hover,
+.day:focus-visible {
+  background: #f0f2ff;
+  border-color: #cdd2ff;
+}
+
+.day.other-month {
+  color: #b9bfcc;
+}
+
+.day.today {
+  color: #5968d2;
+  font-weight: 800;
+}
+
+.day.selected {
+  color: #ffffff;
+  background: #6675d9;
+  box-shadow: 0 0.4rem 0.8rem rgba(102, 117, 217, 0.3);
+}
+
+.day.selected:hover,
+.day.selected:focus-visible {
+  background: #5565cf;
+}
+
+.today-marker {
+  position: absolute;
+  bottom: 0.35rem;
+  width: 0.25rem;
+  height: 0.25rem;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.calendar-hint {
+  margin: 1.4rem 0 0;
+  color: #8992a7;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.speakers-card .intro {
+  margin-top: 0.65rem;
+  color: #8992a7;
+  font-size: 0.9rem;
+}
+
+.speaker-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.speaker {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eef0f5;
+}
+
+.speaker:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.avatar {
+  display: grid;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  color: #ffffff;
+  font-weight: 800;
+  background: #6675d9;
+  border-radius: 50%;
+}
+
+.speakers-card h3 {
+  font-size: 0.98rem;
+}
+
+.speaker .role {
+  margin-top: 0.2rem;
+  color: #6675d9;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.speaker .topic {
+  margin-top: 0.35rem;
+  color: #5d6679;
+  font-size: 0.84rem;
+}
+
+footer {
+  display: block;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .acceuil {
+    padding: 1.5rem;
+  }
+
+  .schedule-layout {
+    grid-template-columns: minmax(0, 680px);
+  }
+}
+
+@media (max-width: 480px) {
+  .acceuil {
+    padding: 1rem;
+  }
+
+  .nav-bar {
+    gap: 1rem;
+    justify-content: space-between;
+    padding-inline: 1rem;
+  }
+
+  .nav-bar a {
+    font-size: 0.9rem;
+  }
+
+  .conference-section {
+    padding: 1.5rem 1rem;
+  }
+
+  .calendar-card {
+    border-radius: 1rem;
+  }
+
+  .day {
+    min-height: 2.8rem;
+  }
+}

@@ -1,0 +1,18 @@
+<section class="speakers-card" aria-labelledby="speakers-title">
+  <p class="eyebrow">À découvrir</p>
+  <h2 id="speakers-title">Nos speakers</h2>
+  <p class="intro">Des voix inspirantes pour partager de nouvelles idées.</p>
+
+  <div class="speaker-list">
+    @for (speaker of speakers; track speaker.name) {
+      <article class="speaker">
+        <div class="avatar" aria-hidden="true">{{ speaker.name.charAt(0) }}</div>
+        <div>
+          <h3>{{ speaker.name }}</h3>
+          <p class="role">{{ speaker.role }}</p>
+          <p class="topic">{{ speaker.topic }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>

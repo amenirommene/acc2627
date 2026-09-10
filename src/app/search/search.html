@@ -1,0 +1,17 @@
+<section class="search-panel" aria-labelledby="search-title">
+  <h2 id="search-title">Trouver une conférence</h2>
+  <label for="conference-search">Rechercher par thème, ville ou intervenant</label>
+  <div class="search-field">
+    <input
+      id="conference-search"
+      type="search"
+      placeholder="Ex. intelligence artificielle"
+      [value]="query()"
+      (input)="updateQuery($any($event.target).value)"
+    />
+    <span aria-hidden="true">⌕</span>
+  </div>
+  @if (query()) {
+    <p class="search-feedback">Recherche en cours pour « {{ query() }} »</p>
+  }
+</section>

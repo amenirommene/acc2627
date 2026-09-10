@@ -1,0 +1,19 @@
+<section class="conference-section" aria-labelledby="conference-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Au programme</p>
+      <h2 id="conference-title">Conférences à venir</h2>
+    </div>
+    <span class="count">{{ conferences.length }} événements</span>
+  </div>
+
+  <div class="conference-grid">
+    @for (conference of conferences; track conference.title) {
+      <article class="conference-card">
+        <span class="category">{{ conference.category }}</span>
+        <h3>{{ conference.title }}</h3>
+        <p>{{ conference.date }} · {{ conference.location }}</p>
+      </article>
+    }
+  </div>
+</section>

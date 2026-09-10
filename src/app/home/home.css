@@ -1,0 +1,37 @@
+:host {
+  display: block;
+}
+
+.home {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: #f8f9fc;
+}
+
+.schedule-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 680px) minmax(280px, 420px);
+  align-items: start;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 1160px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 900px) {
+  .home {
+    padding: 1.5rem;
+  }
+
+  .schedule-layout {
+    grid-template-columns: minmax(0, 680px);
+  }
+}
+
+@media (max-width: 480px) {
+  .home {
+    padding: 1rem;
+  }
+}

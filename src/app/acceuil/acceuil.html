@@ -1,0 +1,130 @@
+<nav class="nav-bar" aria-label="Navigation principale">
+  <a href="#home">Home</a>
+  <a href="#inscription">Inscription</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main id="home" class="acceuil">
+  <section class="welcome-banner" aria-labelledby="welcome-title">
+    <p class="eyebrow">Bienvenue à MyFirstApp</p>
+    <h1 id="welcome-title">Bienvenue sur la page d'accueil</h1>
+    <p class="message">
+      Explorez les idées qui font avancer le monde, découvrez des conférences inspirantes,
+      rencontrez des experts et partagez votre passion.
+    </p>
+  </section>
+
+  <section class="search-panel" aria-labelledby="search-title">
+    <h2 id="search-title">Trouver une conférence</h2>
+    <label for="conference-search">Rechercher par thème, ville ou intervenant</label>
+    <div class="search-field">
+      <input
+        id="conference-search"
+        type="search"
+        placeholder="Ex. intelligence artificielle"
+        [value]="query()"
+        (input)="updateQuery($any($event.target).value)"
+      />
+      <span aria-hidden="true">⌕</span>
+    </div>
+    @if (query()) {
+      <p class="search-feedback">Recherche en cours pour « {{ query() }} »</p>
+    }
+  </section>
+
+  <section class="conference-section" aria-labelledby="conference-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Au programme</p>
+        <h2 id="conference-title">Conférences à venir</h2>
+      </div>
+      <span class="count">{{ conferences.length }} événements</span>
+    </div>
+
+    <div class="conference-grid">
+      @for (conference of conferences; track conference.title) {
+        <article class="conference-card">
+          <span class="category">{{ conference.category }}</span>
+          <h3>{{ conference.title }}</h3>
+          <p>{{ conference.date }} · {{ conference.location }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="schedule-layout" aria-label="Calendrier et speakers">
+    <section class="calendar-card" aria-labelledby="calendar-title">
+      <div class="calendar-header">
+        <div>
+          <p class="eyebrow">Planification</p>
+          <h2 id="calendar-title">Mon calendrier</h2>
+        </div>
+
+        <button class="today-button" type="button" (click)="goToToday()">Aujourd'hui</button>
+      </div>
+
+      <div class="calendar-toolbar">
+        <h3 aria-live="polite">{{ monthLabel() }}</h3>
+        <div class="month-navigation" aria-label="Navigation du calendrier">
+          <button class="icon-button" type="button" aria-label="Mois précédent" (click)="previousMonth()">
+            <span aria-hidden="true">&lsaquo;</span>
+          </button>
+          <button class="icon-button" type="button" aria-label="Mois suivant" (click)="nextMonth()">
+            <span aria-hidden="true">&rsaquo;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="calendar-grid" role="grid" aria-labelledby="calendar-title">
+        @for (weekday of ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']; track weekday) {
+          <div class="weekday" role="columnheader">{{ weekday }}</div>
+        }
+
+        @for (day of calendarDays(); track day.key) {
+          <button
+            class="day"
+            [class.other-month]="!day.isCurrentMonth"
+            [class.today]="day.isToday"
+            [class.selected]="isSelected(day)"
+            type="button"
+            role="gridcell"
+            [attr.aria-label]="dayLabel(day)"
+            [attr.aria-selected]="isSelected(day)"
+            (click)="selectDate(day)"
+          >
+            <span>{{ day.dayNumber }}</span>
+            @if (day.isToday) {
+              <span class="today-marker" aria-hidden="true"></span>
+            }
+          </button>
+        }
+      </div>
+
+      <p class="calendar-hint">Sélectionnez une date pour planifier votre journée.</p>
+    </section>
+
+    <section class="speakers-card" aria-labelledby="speakers-title">
+      <p class="eyebrow">À découvrir</p>
+      <h2 id="speakers-title">Nos speakers</h2>
+      <p class="intro">Des voix inspirantes pour partager de nouvelles idées.</p>
+
+      <div class="speaker-list">
+        @for (speaker of speakers; track speaker.name) {
+          <article class="speaker">
+            <div class="avatar" aria-hidden="true">{{ speaker.name.charAt(0) }}</div>
+            <div>
+              <h3>{{ speaker.name }}</h3>
+              <p class="role">{{ speaker.role }}</p>
+              <p class="topic">{{ speaker.topic }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 MyFirstApp. Tous droits réservés.</p>
+  <p>Un espace pour découvrir, apprendre et partager ensemble.</p>
+</footer>
