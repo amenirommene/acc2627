@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
@@ -25,17 +25,20 @@ export class ConferenceForm {
     maxParticipants: new FormControl<number | null>(null, [Validators.required, Validators.min(1)]),
   });
 
+  titleValue = signal('');
+
+  titleLength = computed(() => this.titleValue().length);
+
+  onTitleChange(value: string): void {
+    this.titleValue.set(value);
+  }
+
   onSubmit(): void {
     if (this.conferenceForm.invalid) {
       this.conferenceForm.markAllAsTouched();
       return;
     }
 
-    const conference = {
-      ...this.conferenceForm.value,
-      nbParticipants: 0,
-    };
-
-    console.log('Conference:', conference);
+    console.log(this.conferenceForm.value);
   }
 }

@@ -6,7 +6,6 @@
 >
 
   <!-- TITLE -->
-
   <div>
     <label for="title">Title</label>
 
@@ -14,6 +13,8 @@
       id="title"
       type="text"
       formControlName="title"
+      #titleInput
+      (input)="onTitleChange(titleInput.value)"
     >
 
     @if (conferenceForm.get('title')?.touched &&
@@ -28,8 +29,10 @@
       </small>
     }
 
+    <p>
+      Characters: {{ titleLength() }}
+    </p>
   </div>
-
 
   <!-- DESCRIPTION -->
 
@@ -161,9 +164,16 @@
 
   </div>
 
+  <p>
+    Form status:
+    {{ conferenceForm.valid ? 'VALID' : 'INVALID' }}
+  </p>
 
-  <button type="submit">
-    Add Conference
+  <button
+    type="submit"
+    [disabled]="conferenceForm.invalid"
+  >
+    Save
   </button>
 
 </form>
