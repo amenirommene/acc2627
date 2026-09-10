@@ -1,0 +1,169 @@
+<h2>Add Conference</h2>
+
+<form
+  [formGroup]="conferenceForm"
+  (ngSubmit)="onSubmit()"
+>
+
+  <!-- TITLE -->
+
+  <div>
+    <label for="title">Title</label>
+
+    <input
+      id="title"
+      type="text"
+      formControlName="title"
+    >
+
+    @if (conferenceForm.get('title')?.touched &&
+    conferenceForm.get('title')?.hasError('required')) {
+      <small>Title is required.</small>
+    }
+
+    @if (conferenceForm.get('title')?.touched &&
+    conferenceForm.get('title')?.hasError('minlength')) {
+      <small>
+        Title must contain at least 5 characters.
+      </small>
+    }
+
+  </div>
+
+
+  <!-- DESCRIPTION -->
+
+  <div>
+    <label for="description">Description</label>
+
+    <textarea
+      id="description"
+      formControlName="description"
+    ></textarea>
+
+    @if (conferenceForm.get('description')?.touched &&
+    conferenceForm.get('description')?.hasError('required')) {
+      <small>
+        Description is required.
+      </small>
+    }
+
+    @if (conferenceForm.get('description')?.touched &&
+    conferenceForm.get('description')?.hasError('minlength')) {
+      <small>
+        Description must contain at least 20 characters.
+      </small>
+    }
+
+  </div>
+
+
+  <!-- CATEGORY -->
+
+  <div>
+    <label for="category">Category</label>
+
+    <select
+      id="category"
+      formControlName="category"
+    >
+
+      <option value="">
+        Select a category
+      </option>
+
+      @for (category of categories; track category) {
+        <option [value]="category">
+          {{ category }}
+        </option>
+      }
+
+    </select>
+
+    @if (conferenceForm.get('category')?.touched &&
+    conferenceForm.get('category')?.hasError('required')) {
+      <small>
+        Category is required.
+      </small>
+    }
+
+  </div>
+
+
+  <!-- LOCATION -->
+
+  <div>
+    <label for="location">Location</label>
+
+    <input
+      id="location"
+      type="text"
+      formControlName="location"
+    >
+
+    @if (conferenceForm.get('location')?.touched &&
+    conferenceForm.get('location')?.hasError('required')) {
+      <small>
+        Location is required.
+      </small>
+    }
+
+  </div>
+
+
+  <!-- DATE -->
+
+  <div>
+    <label for="date">Date</label>
+
+    <input
+      id="date"
+      type="date"
+      formControlName="date"
+    >
+
+    @if (conferenceForm.get('date')?.touched &&
+    conferenceForm.get('date')?.hasError('required')) {
+      <small>
+        Date is required.
+      </small>
+    }
+
+  </div>
+
+
+  <!-- MAX PARTICIPANTS -->
+
+  <div>
+    <label for="maxParticipants">
+      Maximum number of participants
+    </label>
+
+    <input
+      id="maxParticipants"
+      type="number"
+      formControlName="maxParticipants"
+    >
+
+    @if (conferenceForm.get('maxParticipants')?.touched &&
+    conferenceForm.get('maxParticipants')?.hasError('required')) {
+      <small>
+        Maximum number of participants is required.
+      </small>
+    }
+
+    @if (conferenceForm.get('maxParticipants')?.touched &&
+    conferenceForm.get('maxParticipants')?.hasError('min')) {
+      <small>
+        There must be at least 1 participant.
+      </small>
+    }
+
+  </div>
+
+
+  <button type="submit">
+    Add Conference
+  </button>
+
+</form>
