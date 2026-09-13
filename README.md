@@ -1,71 +1,42 @@
-# Prosit 1 - Découvrir la notion de composant - Angular 21
+# Angular 21 - Prosit 1 + 2 + 3 + 4
 
-Projet volontairement simple et fidèle au Prosit.
+Un seul projet progressif et volontairement simple.
 
-## Ce que demande le Prosit
-La page d'accueil contient :
-- un header ;
-- un menu de navigation ;
-- un profil utilisateur ;
-- une liste des amis ;
-- une zone de notifications ;
-- un footer.
+## Prosit 1 - Notion de composant
+La page reste découpée en composants : Header, Navbar, UserProfile, FriendsList, Notifications et Footer.
 
-La correction consiste à ne pas mettre toute l'interface dans un seul composant. Chaque partie devient un composant Angular indépendant.
+## Prosit 2 - Data-binding et Signals
+Dans `ConferenceDetailComponent` :
+- `signal()` pour les données ;
+- `{{ }}` pour l'interpolation ;
+- `[value]` pour le property binding ;
+- `(input)` et `(click)` pour l'event binding ;
+- `@if` pour l'affichage conditionnel.
 
-## Structure
+## Prosit 3 - Directives, contrôle de flux natif et pipes
+Dans `ConferenceList` :
+- liste des conférences à venir ;
+- les anciennes conférences sont filtrées ;
+- `@if` affiche un message si la liste est vide ;
+- `@for` parcourt la liste ;
+- pipe `uppercase` pour le titre ;
+- pipe `date` pour la date ;
+- `[ngClass]` change la couleur du bouton : vert, orange ou rouge.
 
-src/app/
-- app.component.ts
-- app.component.html
-- app.component.css
-- components/
-  - header/
-    - header.component.ts
-    - header.component.html
-    - header.component.css
-  - navbar/
-    - navbar.component.ts
-    - navbar.component.html
-    - navbar.component.css
-  - user-profile/
-    - user-profile.component.ts
-    - user-profile.component.html
-    - user-profile.component.css
-  - friends-list/
-    - friends-list.component.ts
-    - friends-list.component.html
-    - friends-list.component.css
-  - notifications/
-    - notifications.component.ts
-    - notifications.component.html
-    - notifications.component.css
-  - footer/
-    - footer.component.ts
-    - footer.component.html
-    - footer.component.css
+Les attributs utilisés sont exactement :
+`title`, `description`, `date`, `place`, `maxParticipants`, `nbParticipants`.
 
-## HTML principal
-Le fichier `src/app/app.component.html` assemble tous les composants :
+## Prosit 4 - Communication entre composants imbriqués
+`ConferenceList` est le composant parent et `ConferenceDetail` est son enfant.
 
-```html
-<app-header></app-header>
-<app-navbar></app-navbar>
-
-<main class="container">
-  <app-user-profile></app-user-profile>
-  <app-friends-list></app-friends-list>
-  <app-notifications></app-notifications>
-</main>
-
-<app-footer></app-footer>
-```
+Quand on clique sur une conférence :
+1. `ConferenceList` enregistre la conférence choisie dans `conferenceSelectionnee` ;
+2. le HTML transmet cette valeur avec `[conference]` ;
+3. `ConferenceDetail` la reçoit avec `@Input()` ;
+4. le détail est mis à jour automatiquement.
 
 ## Lancer le projet
-
 ```bash
 npm install
 npm start
 ```
-
-Puis ouvrir l'adresse indiquée par Angular CLI (normalement http://localhost:4200).

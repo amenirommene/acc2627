@@ -1,0 +1,55 @@
+<section class="card list-card" id="conference-list">
+  <div class="section-title">
+    <div class="icon">📅</div>
+    <div>
+      <h2>Liste des conférences à venir</h2>
+      <p>Cliquez sur une conférence pour afficher ses détails.</p>
+    </div>
+  </div>
+
+  <!-- PROSIT 3 : contrôle de flux natif -->
+  @if (conferencesAVenir.length > 0) {
+
+    <div class="conference-grid">
+      @for (conference of conferencesAVenir; track conference.title) {
+
+        <article
+          class="conference-item"
+          (click)="choisirConference(conference)"
+        >
+          <!-- Pipe uppercase -->
+          <h3>{{ conference.title | uppercase }}</h3>
+
+          <p>{{ conference.description }}</p>
+
+          <!-- Pipe date -->
+          <p><strong>Date :</strong> {{ conference.date | date:'dd/MM/yyyy' }}</p>
+          <p><strong>Lieu :</strong> {{ conference.place }}</p>
+          <p>
+            <strong>Places restantes :</strong>
+            {{ placesRestantes(conference) }}
+          </p>
+
+          <!-- Directive ngClass -->
+          <button
+            type="button"
+            class="inscription-btn"
+            [ngClass]="couleurBouton(conference)"
+            [disabled]="placesRestantes(conference) === 0"
+          >
+            S'inscrire
+          </button>
+        </article>
+
+      }
+    </div>
+
+  } @else {
+    <p class="empty-message">Aucune conférence enregistrée.</p>
+  }
+
+  <!-- PROSIT 4 : ConferenceList est le parent de ConferenceDetail. -->
+  <app-conference-detail
+    [conference]="conferenceSelectionnee"
+  ></app-conference-detail>
+</section>
