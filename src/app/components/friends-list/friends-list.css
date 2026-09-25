@@ -9,10 +9,6 @@
   box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
 }
 
-.card:hover {
-  transform: translateY(-2px);
-  transition: 0.2s;
-}
 
 .icon {
   width: 58px;

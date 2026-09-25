@@ -2,13 +2,12 @@ import { Component, Input, signal } from '@angular/core';
 import { Conference } from '../../models/conference';
 
 @Component({
-  selector: 'app-conference-detail',
-  standalone: true,
-  templateUrl: './conference-detail.component.html',
-  styleUrl: './conference-detail.component.css'
+  selector: 'app-conference-details',
+  imports: [],
+  templateUrl: './conference-details.html',
+  styleUrl: './conference-details.css',
 })
-export class ConferenceDetailComponent {
-
+export class ConferenceDetails {
   // PROSIT 2 : données sous forme de Signals.
   titre = signal('Découvrir Angular 21');
   intervenant = signal('Ahmed Ben Salah');

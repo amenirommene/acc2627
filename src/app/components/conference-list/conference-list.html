@@ -6,13 +6,9 @@
       <p>Cliquez sur une conférence pour afficher ses détails.</p>
     </div>
   </div>
-
-  <!-- PROSIT 3 : contrôle de flux natif -->
-  @if (conferencesAVenir.length > 0) {
-
-    <div class="conference-grid">
-      @for (conference of conferencesAVenir; track conference.title) {
-
+      <div class="conference-grid">
+      @for (conference of conferences(); track conference.id) {
+         @if (conference.date >= today) {
         <article
           class="conference-item"
           (click)="choisirConference(conference)"
@@ -32,6 +28,7 @@
 
           <!-- Directive ngClass -->
           <button
+          (click)="reserve(conference)"
             type="button"
             class="inscription-btn"
             [ngClass]="couleurBouton(conference)"
@@ -40,16 +37,10 @@
             S'inscrire
           </button>
         </article>
-
+    }
       }
     </div>
-
-  } @else {
-    <p class="empty-message">Aucune conférence enregistrée.</p>
-  }
-
-  <!-- PROSIT 4 : ConferenceList est le parent de ConferenceDetail. -->
-  <app-conference-detail
+  <app-conference-details
     [conference]="conferenceSelectionnee"
-  ></app-conference-detail>
-</section>
+  ></app-conference-details>
+ </section>
