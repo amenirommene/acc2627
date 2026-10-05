@@ -1,0 +1,9 @@
+.not-found {
+      background: #fff;
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    .code { font-size: 4rem; font-weight: 800; color: #c0392b; margin: 0; }
+  

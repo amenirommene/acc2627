@@ -1,0 +1,29 @@
+ @if (conference(); as c) {
+      <article class="detail">
+        <span class="tag">{{ c.category }}</span>
+        <h1>{{ c.title }}</h1>
+        <p class="description">{{ c.description }}</p>
+ 
+        <ul class="infos">
+          <li><strong>Date :</strong> {{ c.date }}</li>
+          <li><strong>Lieu :</strong> {{ c.location }}</li>
+          <li>
+            <strong>Participants :</strong>
+            {{ c.nbParticipants }} / {{ c.maxParticipants }}
+            @if (c.nbParticipants >= c.maxParticipants) {
+              <span class="badge full">Complet</span>
+            } @else {
+              <span class="badge ok">{{ c.maxParticipants - c.nbParticipants }} places restantes</span>
+            }
+          </li>
+        </ul>
+      </article>
+    } @else {
+      <article class="detail">
+        <h1>Conférence introuvable</h1>
+        <p>Aucune conférence ne correspond à l'identifiant {{ id() }}.</p>
+      </article>
+    }
+ 
+    <a class="back" routerLink="/conferences">← Retour à la liste</a>
+  
