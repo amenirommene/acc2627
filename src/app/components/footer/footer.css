@@ -1,19 +1,11 @@
 .footer {
-      background: #1f3864;
-      color: #d6e2f5;
-      padding: 1.5rem;
-      text-align: center;
-    }
-    .footer-content {
-      max-width: 900px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.6rem;
-    }
-    .brand { margin: 0; font-size: 1.1rem; font-weight: 700; color: #fff; }
-    nav { display: flex; gap: 1rem; }
-    nav a { color: #d6e2f5; text-decoration: none; }
-    nav a:hover { color: #fff; text-decoration: underline; }
-    .copy { margin: 0; font-size: 0.85rem; opacity: 0.8; }
+  background: #173b67;
+  color: white;
+  text-align: center;
+  padding: 18px;
+  margin-top: 35px;
+}
+
+.footer p {
+  margin: 0;
+}

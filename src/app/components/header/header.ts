@@ -1,14 +1,9 @@
-import { Component, inject } from '@angular/core';
-import { isActive, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
-export class Header {
-  private router = inject(Router);
-  isHomeActive = isActive('/home', this.router);
-  isConferenceActive = isActive('/conferences', this.router);
-}
+export class Header {}

@@ -1,50 +1,17 @@
-/* src/app/app.css : barre de navigation */
-.navbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 1.5rem;
-  height: 60px;
-  background: #1f3864;
-  color: #fff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+.header {
+  background: linear-gradient(135deg, #173b67, #2f6fb4);
+  color: white;
+  text-align: center;
+  padding: 34px 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
 }
 
-.brand {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: #fff;
-  text-decoration: none;
-  letter-spacing: 0.5px;
+.header h1 {
+  margin: 4px 0 8px;
+  font-size: 34px;
 }
 
-nav {
-  display: flex;
-  gap: 0.5rem;
+.header p {
+  margin: 0;
 }
 
-nav a {
-  padding: 0.5rem 1rem;
-  color: #d6e2f5;
-  text-decoration: none;
-  border-radius: 6px;
-  transition: background 0.2s, color 0.2s;
-}
-
-nav a:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
-}
-
-/* page active (routerLinkActive="active") */
-nav a.active {
-  background: #fff;
-  color: #1f3864;
-  font-weight: 600;
-}
-
-.container {
-  max-width: 900px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-}

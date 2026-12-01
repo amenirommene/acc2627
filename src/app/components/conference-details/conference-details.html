@@ -1,0 +1,23 @@
+
+
+<article  
+          class="conference-item"
+          (click)="f()"
+          
+        >
+          <!-- Pipe uppercase -->
+          <h3>{{ conference().title | uppercase }}</h3>
+
+          <p>{{ conference().description }}</p>
+
+          <!-- Pipe date -->
+          <p><strong>Date :</strong> {{ conference().date | date:'dd/MM/yyyy' }}</p>
+          <p><strong>Lieu :</strong> {{ conference().location }}</p>
+          <p>
+            <strong>Places restantes :</strong>
+            {{ conference().maxParticipants - conference().nbParticipants }}   
+          </p>
+         <button routerLink="/inscription/{{ conference().id }}/{{ conference().title }}">s'inscrire</button>
+         <!----children-->
+         <button style="background-color: #007bff" [routerLink]="['inscription', conference().id, conference().title]">s'inscrire</button>
+</article>
